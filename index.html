@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Workshop Registration Portal</title>
+  <link href="bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color:#071952;">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Workshop Portal</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#workshops">Workshops</a></li>
+          <li class="nav-item"><a class="nav-link" href="#registration">Registration</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="text-center text-white d-flex align-items-center py-5" style="background-color:#0B666A;">
+    <div class="container py-5">
+      <h1 class="display-4 fw-bold">Online Workshop Registration Portal</h1>
+      <p class="lead w-75 mx-auto my-4">
+        Explore our hands-on university workshops and reserve your seat in a few clicks.
+      </p>
+      <a href="#registration" class="btn btn-lg fw-semibold border-0" style="background-color:#97FEED; color:#071952;">Register Now</a>
+    </div>
+  </header>
+
+  <section id="workshops" class="py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-2" style="color:#071952;">Available Workshops</h2>
+      <p class="text-center text-muted mb-5">Pick the workshop that matches your interest.</p>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+        <div class="col">
+          <div class="card h-100 shadow-sm" style="border:2px solid #35A29F;">
+            <img src="svgs/ai.svg" class="card-img-top" alt="Artificial Intelligence workshop">
+            <div class="card-body text-center">
+              <h5 class="card-title fw-semibold" style="color:#0B666A;">Artificial Intelligence</h5>
+              <p class="card-text mb-1"><strong>Duration:</strong> 3 Days</p>
+              <p class="card-text"><strong>Fee:</strong> Rs. 2,000</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-center pb-4">
+              <button class="btn text-white border-0 register-btn" style="background-color:#0B666A;" data-workshop="Artificial Intelligence">Register</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 shadow-sm" style="border:2px solid #35A29F;">
+            <img src="svgs/web.svg" class="card-img-top" alt="Web Development workshop">
+            <div class="card-body text-center">
+              <h5 class="card-title fw-semibold" style="color:#0B666A;">Web Development</h5>
+              <p class="card-text mb-1"><strong>Duration:</strong> 5 Days</p>
+              <p class="card-text"><strong>Fee:</strong> Rs. 3,000</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-center pb-4">
+              <button class="btn text-white border-0 register-btn" style="background-color:#0B666A;" data-workshop="Web Development">Register</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 shadow-sm" style="border:2px solid #35A29F;">
+            <img src="svgs/cyber.svg" class="card-img-top" alt="Cybersecurity workshop">
+            <div class="card-body text-center">
+              <h5 class="card-title fw-semibold" style="color:#0B666A;">Cybersecurity</h5>
+              <p class="card-text mb-1"><strong>Duration:</strong> 4 Days</p>
+              <p class="card-text"><strong>Fee:</strong> Rs. 2,500</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-center pb-4">
+              <button class="btn text-white border-0 register-btn" style="background-color:#0B666A;" data-workshop="Cybersecurity">Register</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="registration" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5" style="color:#071952;">Workshop Registration</h2>
+
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-7">
+          <div class="card shadow border-0">
+            <div class="card-body p-4">
+
+              <form id="regForm" novalidate>
+
+                <div class="mb-3">
+                  <label for="studentName" class="form-label">Student Name</label>
+                  <input type="text" class="form-control" id="studentName" placeholder="Enter your full name">
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="regNumber" class="form-label">Registration Number</label>
+                  <input type="text" class="form-control" id="regNumber" placeholder="e.g. 2026-CS-001">
+                  <div class="invalid-feedback">Please enter your registration number.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email Address</label>
+                  <input type="email" class="form-control" id="email" placeholder="name@example.com">
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="workshop" class="form-label">Select Workshop</label>
+                  <select class="form-select" id="workshop">
+                    <option value="" selected>-- Choose a workshop --</option>
+                    <option value="Artificial Intelligence" data-fee="2000">Artificial Intelligence</option>
+                    <option value="Web Development" data-fee="3000">Web Development</option>
+                    <option value="Cybersecurity" data-fee="2500">Cybersecurity</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a workshop.</div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="participants" class="form-label">Number of Participants</label>
+                    <input type="number" class="form-control" id="participants" min="1" step="1" placeholder="e.g. 2">
+                    <div class="invalid-feedback">Enter a positive whole number (1, 2, 3...).</div>
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label for="fee" class="form-label">Fee per Participant (Rs.)</label>
+                    <input type="text" class="form-control" id="fee" readonly placeholder="Select a Workshop">
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="totalFee" class="form-label">Total Registration Fee (Rs.)</label>
+                  <input type="text" class="form-control fw-bold" id="totalFee" readonly placeholder="0">
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn text-white border-0 flex-fill" style="background-color:#0B666A;">Submit</button>
+                  <button type="reset" class="btn btn-outline-secondary flex-fill">Reset</button>
+                </div>
+              </form>
+
+              <div id="confirmation" class="alert alert-success mt-4 d-none"></div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="text-white pt-5 pb-3" style="background-color:#071952;">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-3">
+          <h5 style="color:#97FEED;">Address</h5>
+          <p class="mb-0">Air University Main Campus<br>Service Road E-9 / E-8, Islamabad, Pakistan</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5 style="color:#97FEED;">Get in Touch</h5>
+          <p class="mb-0">Email:<br>info@au.edu.pk<br>051-9262557</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5 style="color:#97FEED;">Office Hours</h5>
+          <p class="mb-0">Monday to Friday<br>7:45 AM - 4:30 PM</p>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center mb-0 small">&copy; 2026 University Workshop Portal</p>
+    </div>
+  </footer>
+
+  <script src="bootstrap.bundle.min.js"></script>
+
+  <script>
+
+const form          = document.getElementById("regForm");
+const studentName   = document.getElementById("studentName");
+const regNumber     = document.getElementById("regNumber");
+const email         = document.getElementById("email");
+const workshop      = document.getElementById("workshop");
+const participants  = document.getElementById("participants");
+const fee           = document.getElementById("fee");
+const totalFee      = document.getElementById("totalFee");
+const confirmation  = document.getElementById("confirmation");
+
+
+function showWorkshopFee() {
+  const selected = workshop.options[workshop.selectedIndex];
+  if (workshop.value === "") {
+    fee.value = "";
+  } else {
+    fee.value = selected.dataset.fee; 
+  }
+}
+
+
+function calculateTotal() {
+  const workshopFee = Number(fee.value);
+  const people = Number(participants.value);
+
+  if (workshopFee > 0 && Number.isInteger(people) && people > 0) {
+    totalFee.value = workshopFee * people;
+  } else {
+    totalFee.value = "";
+  }
+}
+
+
+function updateFees() {
+  showWorkshopFee();
+  calculateTotal();
+}
+
+workshop.addEventListener("change", updateFees);
+participants.addEventListener("input", calculateTotal);
+
+
+function setValid(input, isValid) {
+  input.classList.toggle("is-valid", isValid);
+  input.classList.toggle("is-invalid", !isValid);
+}
+
+function validateForm() {
+  let allGood = true;
+
+  [studentName, regNumber].forEach(function (input) {
+    const ok = input.value.trim() !== "";
+    setValid(input, ok);
+    if (!ok) allGood = false;
+  });
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailOk = emailPattern.test(email.value.trim());
+  setValid(email, emailOk);
+  if (!emailOk) allGood = false;
+
+  const workshopOk = workshop.value !== "";
+  setValid(workshop, workshopOk);
+  if (!workshopOk) allGood = false;
+
+  const participantsOk = /^[1-9][0-9]*$/.test(participants.value.trim());
+  setValid(participants, participantsOk);
+  if (!participantsOk) allGood = false;
+
+  return allGood;
+}
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault(); 
+
+  if (validateForm()) {
+    confirmation.innerHTML =
+      "<strong>Registration Successful!</strong><br>" +
+      "Name: " + studentName.value.trim() + "<br>" +
+      "Workshop: " + workshop.value + "<br>" +
+      "Total Fee: Rs. " + Number(totalFee.value).toLocaleString();
+    confirmation.classList.remove("d-none");
+  } else {
+    confirmation.classList.add("d-none");
+  }
+});
+
+form.addEventListener("reset", function () {
+  fee.value = "";
+  totalFee.value = "";
+  confirmation.classList.add("d-none");
+
+  form.querySelectorAll(".is-valid, .is-invalid").forEach(function (input) {
+    input.classList.remove("is-valid", "is-invalid");
+  });
+});
+
+document.querySelectorAll(".register-btn").forEach(function (button) {
+  button.addEventListener("click", function () {
+    workshop.value = button.dataset.workshop;
+    updateFees();
+    document.getElementById("registration").scrollIntoView({ behavior: "smooth" });
+  });
+});
+  </script>
+</body>
+</html>
